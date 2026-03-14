@@ -1,9 +1,10 @@
 const express = require('express');
 const router = express.Router();
 const { db } = require('../db/firebase');
+const protect = require('../middleware/authMiddleware');
 
-// Add product
-router.post('/add', async (req, res) => {
+// Add product - protected
+router.post('/add', protect, async (req, res) => {
   const { name, sku, category, unit, initialStock, supplyType } = req.body;
   try {
     const product = {
